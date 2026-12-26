@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Nuestra Boda — Lupita &amp; Jesús</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- Fuentes de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="envelope-locked">
+<div id="flash-overlay" class="flash-overlay" aria-hidden="true"></div>
+  <!-- Pantalla inicial tipo botón a pantalla completa (sobre con sello) -->
+  <button type="button" id="envelope-overlay" class="envelope-overlay" aria-label="Abrir invitación">
+
+    <!-- Filigrana dorada que se dibuja al tocar el sello -->
+<!--     <svg class="envelope-filigree" viewBox="0 0 400 700" preserveAspectRatio="none" aria-hidden="true">
+      <path class="fili-line fili-left"  d="M200 345 Q140 300 118 250 Q98 205 108 160 Q114 128 100 100" />
+      <path class="fili-line fili-right" d="M200 345 Q260 300 282 250 Q302 205 292 160 Q286 128 300 100" />
+      <g class="fili-leaves fili-leaves-left">
+        <ellipse cx="128" cy="222" rx="10" ry="4.5" transform="rotate(-35 128 222)"/>
+        <ellipse cx="104" cy="178" rx="10" ry="4.5" transform="rotate(-55 104 178)"/>
+        <ellipse cx="112" cy="130" rx="9" ry="4" transform="rotate(-25 112 130)"/>
+      </g>
+      <g class="fili-leaves fili-leaves-right">
+        <ellipse cx="272" cy="222" rx="10" ry="4.5" transform="rotate(35 272 222)"/>
+        <ellipse cx="296" cy="178" rx="10" ry="4.5" transform="rotate(55 296 178)"/>
+        <ellipse cx="288" cy="130" rx="9" ry="4" transform="rotate(25 288 130)"/>
+      </g>
+    </svg> -->
+
+    <span class="envelope-flap-top" aria-hidden="true"></span>
+    <span class="envelope-flap-bottom" aria-hidden="true"></span>
+
+    <span class="envelope-center">
+      <img src="./img/sello.png" alt="" class="envelope-seal-img" onerror="this.style.display='none'">
+      <span class="envelope-hint">Toque el sello para abrir</span>
+    </span>
+
+    <!-- Tarjeta que emerge del sobre antes de revelar la portada -->
+    <span class="envelope-card" aria-hidden="true">
+      <span class="envelope-card-names">Lupita <em>&amp;</em> Jesús</span>
+      <span class="envelope-card-rule"></span>
+      <span class="envelope-card-date">21 · 08 · 2027</span>
+    </span>
+  </button>
+
+  <!-- Ramitas decorativas fijas en los bordes de la pantalla -->
+  <div class="floral-edge floral-left" aria-hidden="true"></div>
+  <div class="floral-edge floral-right" aria-hidden="true"></div>
+
+  <main class="invitation-container">
+
+    <!-- ============================================================
+         1. PORTADA (HERO)
+         ============================================================ -->
+    <section class="hero reveal in">
+      <p class="intro-text" style="font-style: italic;">Con el corazón lleno de<br>alegría y emoción, nosotros</p>
+
+      <h1 class="couple-names">
+        <span>Lupita</span>
+        <span class="ampersand">&amp;</span>
+        <span>Jesús</span>
+      </h1>
+
+      <p class="sub-text">en pleno entendimiento y respeto<br>haremos el voto de amor eterno.</p>
+
+      <div class="date-block">
+        <span class="day-label">SÁBADO</span>
+        <div class="main-date"><span class="date-highlight-lg">21</span> DE AGOSTO DE <span class="date-highlight-lg">2027</span></div>
+      </div>
+
+      <div class="fade-photo hero-photo">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80" alt="Pareja en campo floral">
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2. PADRES Y PADRINOS
+         ============================================================ -->
+    <section class="family-section reveal">
+      <p class="italic-heading">Con la bendición de nuestros padres</p>
+      <div class="names-list">
+        <p>Cristina Rosas Contreras &amp; Lorenzo Muñoz Celestino</p>
+        <p class="mt-32">Soledad Hernandez Riviera &amp; Jesus Sanchez Yobal</p>
+      </div>
+
+      <p class="italic-heading mt-40">Y acompañados al inicio de nuestro<br>camino por nuestros padrinos</p>
+      <div class="names-list">
+        <p>Nombre de Madrina y Padrino</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. FECHA, HORA Y CUENTA REGRESIVA
+         ============================================================ -->
+    <section class="countdown-section reveal">
+      <span class="day-label">SÁBADO</span>
+      <div class="main-date"><span class="date-highlight-md">21</span> DE AGOSTO DE <span class="date-highlight-md">2027</span></div>
+      <div class="event-hour">14:00</div>
+
+      <div class="divider-line"></div>
+
+      <p class="italic-heading">La cuenta regresiva ha comenzado</p>
+      <div class="count-grid" id="countdown">
+        <div class="count-item">
+          <div class="count-num" id="cd-d">00</div>
+          <div class="count-unit">DÍAS</div>
+        </div>
+        <div class="count-item">
+          <div class="count-num" id="cd-h">00</div>
+          <div class="count-unit">HORAS</div>
+        </div>
+        <div class="count-item">
+          <div class="count-num" id="cd-m">00</div>
+          <div class="count-unit">MINUTOS</div>
+        </div>
+        <div class="count-item">
+          <div class="count-num" id="cd-s">00</div>
+          <div class="count-unit">SEGUNDOS</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. UBICACIÓN PRINCIPAL
+         ============================================================ -->
+    <section class="location-section reveal">
+      <span class="section-tag">UBICACIÓN</span>
+      <h2 class="venue-title">Iglesia Del Carmen</h2>
+      <p class="venue-address">Tehuacán, Puebla</p>
+      <p class="venue-address">19:00</p>
+
+      <div class="fade-photo">
+        <img src="./img/iglesia.jpg" alt="Iglesia Del Carmen">
+      </div>
+
+      <div class="map-buttons">
+        <a href="https://maps.app.goo.gl/NNmABnz4PxAcXya76" target="_blank" rel="noopener" class="btn-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          MAPS
+        </a>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. CRONOGRAMA DEL EVENTO
+         ============================================================ -->
+    <section class="schedule-section">
+      <span class="section-tag reveal">CRONOGRAMA</span>
+
+      <!-- Evento 1: Recepción -->
+      <div class="schedule-card reveal">
+        <div class="fade-photo">
+          <img src="./img/SALON.jpg" alt="Recepción en salón">
+        </div>
+        <div class="schedule-time">19:00</div>
+        <h3 class="schedule-title">Recepción</h3>
+        <p class="schedule-place">SALON CAMPESTRE MORELOS</p>
+        <div class="map-buttons">
+          <a href="https://maps.app.goo.gl/CnQ8eLr583Gst5Vc6" target="_blank" rel="noopener" class="btn-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            MAPS
+          </a>
+        </div>
+      </div>
+
+      <!-- Evento 2: Cóctel -->
+      <div class="schedule-card reveal">
+        <div class="fade-photo">
+          <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=80" alt="Cóctel de bienvenida">
+        </div>
+        <div class="schedule-time">21:00</div>
+        <h3 class="schedule-title">Cóctel de bienvenida</h3>
+        <p class="schedule-place">Jardín Principal</p>
+      </div>
+
+      <!-- Evento 3: Recepción y cena -->
+      <div class="schedule-card reveal">
+        <div class="fade-photo">
+          <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=80" alt="Recepción y banquete">
+        </div>
+        <div class="schedule-time">22:00</div>
+        <h3 class="schedule-title">Recepción &amp; Cena</h3>
+        <p class="schedule-place">Salón Real · Tehuacán, Puebla</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. CÓDIGO DE VESTIMENTA
+         ============================================================ -->
+    <section class="dresscode-section reveal">
+      <span class="section-tag">CÓDIGO DE VESTIMENTA</span>
+      <h2 class="dresscode-title">Vestimenta formal</h2>
+      <p class="dresscode-note">Hombres: Traje o smoking &middot; Mujeres: Vestido largo<br><small>(Se sugiere evitar color blanco)</small></p>
+
+      <div class="attire-illustration" aria-hidden="true">
+        <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M55 45 L68 45 L72 75 L82 165 L42 165 L52 75 Z" fill="#4f6356" stroke="#1b365d" stroke-width="1.2"/>
+          <circle cx="61" cy="28" r="8" stroke="#1b365d" stroke-width="1.2" fill="#f5efe6"/>
+          <path d="M115 48 L145 48 L148 105 L142 105 L140 165 L131 165 L130 112 L129 165 L120 165 L118 105 L112 105 Z" fill="#2c3545" stroke="#1b365d" stroke-width="1.2"/>
+          <circle cx="130" cy="28" r="8.5" stroke="#1b365d" stroke-width="1.2" fill="#f5efe6"/>
+          <path d="M175 48 L205 48 L208 105 L202 105 L200 165 L191 165 L190 112 L189 165 L180 165 L178 105 L172 105 Z" fill="#59463b" stroke="#1b365d" stroke-width="1.2"/>
+          <circle cx="190" cy="28" r="8.5" stroke="#1b365d" stroke-width="1.2" fill="#f5efe6"/>
+          <path d="M252 45 L266 45 L270 75 L284 165 L234 165 L248 75 Z" fill="#9c824a" stroke="#1b365d" stroke-width="1.2"/>
+          <circle cx="259" cy="28" r="8" stroke="#1b365d" stroke-width="1.2" fill="#f5efe6"/>
+        </svg>
+      </div>
+
+      <div class="lavender-bouquet" aria-hidden="true">
+        <svg width="120" height="44" viewBox="0 0 120 44" fill="none">
+          <path d="M20 28 Q60 18 100 26" stroke="#7d8c6e" stroke-width="1.5"/>
+          <path d="M25 18 Q60 24 95 16" stroke="#7d8c6e" stroke-width="1.5"/>
+          <ellipse cx="32" cy="18" rx="6" ry="3" transform="rotate(-15 32 18)" fill="#5b8ec9"/>
+          <ellipse cx="22" cy="22" rx="5" ry="2.5" transform="rotate(-15 22 22)" fill="#3d70b5"/>
+          <ellipse cx="88" cy="17" rx="6" ry="3" transform="rotate(15 88 17)" fill="#5b8ec9"/>
+          <ellipse cx="98" cy="21" rx="5" ry="2.5" transform="rotate(15 98 21)" fill="#3d70b5"/>
+          <path d="M55 22 Q60 16 65 22 Q60 28 55 22 Z" fill="#d8cfc2" stroke="#587294" stroke-width="1"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         7. CONFIRMACIÓN DE ASISTENCIA (RSVP) Y CIERRE
+         ============================================================ -->
+    <section class="rsvp-section reveal">
+      <h2 class="closing-greeting">¡Esperamos verles pronto!</h2>
+
+      <span class="section-tag">CONFIRME ANTES DEL</span>
+      <div class="rsvp-deadline">1 de agosto de 2027</div>
+      <a href="tel:+522380000000" class="call-link">Llame para más detalles</a>
+
+      <div class="rsvp-box">
+        <span class="section-tag">¿NOS ACOMPAÑA?</span>
+        <div class="rsvp-buttons">
+          <button type="button" class="rsvp-btn" data-choice="yes">
+            <span class="rsvp-main">Sí</span>
+            <span class="rsvp-sub">Acepta con gusto</span>
+          </button>
+          <button type="button" class="rsvp-btn" data-choice="no">
+            <span class="rsvp-main">No</span>
+            <span class="rsvp-sub">Declina con pesar</span>
+          </button>
+        </div>
+        <p id="rsvp-feedback" class="rsvp-feedback" aria-live="polite"></p>
+      </div>
+
+      <div class="footer-names">Lupita &amp; Jesús</div>
+      <div class="footer-date">SÁBADO, 21 DE AGOSTO DE 2027</div>
+
+      <div class="watercolor-footer">
+        <img src="https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=900&q=80" alt="Campo al atardecer">
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="script.js"></script>
+</body>
+</html>
