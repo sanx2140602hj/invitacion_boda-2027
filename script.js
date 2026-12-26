@@ -34,3 +34,54 @@ if (sobreInicial) {
     }, TIEMPOS_APERTURA.revelarPortada);
   }, { once: true });
 }
+
+/* ---- 1. APARICIÓN DE SECCIONES AL HACER SCROLL ------------- */
+const porRevelar = document.querySelectorAll('.reveal:not(.in)');
+
+if ('IntersectionObserver' in window) {
+  const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach((entrada) => {
+      if (entrada.isIntersecting) {
+        entrada.target.classList.add('in');
+        observador.unobserve(entrada.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  porRevelar.forEach((el) => observador.observe(el));
+} else {
+  porRevelar.forEach((el) => el.classList.add('in'));
+}
+
+/* ---- 2. CUENTA REGRESIVA (hora del centro de México) ------- */
+const FECHA_BODA = new Date('2027-08-21T14:00:00-06:00').getTime();
+
+function actualizarCuenta() {
+  const resta = Math.max(0, FECHA_BODA - Date.now());
+  const valores = {
+    'cd-d': Math.floor(resta / 86400000),
+    'cd-h': Math.floor(resta / 3600000) % 24,
+    'cd-m': Math.floor(resta / 60000) % 60,
+    'cd-s': Math.floor(resta / 1000) % 60
+  };
+  Object.entries(valores).forEach(([id, valor]) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = String(valor).padStart(2, '0');
+  });
+}
+actualizarCuenta();
+setInterval(actualizarCuenta, 1000);
+
+/* ---- 3. BOTONES DE CONFIRMACIÓN ---------------------------- */
+const botonesRsvp = document.querySelectorAll('.rsvp-btn');
+const mensajeRsvp = document.getElementById('rsvp-feedback');
+
+botonesRsvp.forEach((boton) => {
+  boton.addEventListener('click', () => {
+    botonesRsvp.forEach((b) => b.classList.toggle('selected', b === boton));
+    if (mensajeRsvp) {
+      mensajeRsvp.textContent = boton.dataset.choice === 'yes'
+        ? '¡Qué alegría! Por favor avísanos por teléfono para confirmar.'
+        : 'Lo sentimos. Por favor avísanos por teléfono.';
+    }
+  });
+});
